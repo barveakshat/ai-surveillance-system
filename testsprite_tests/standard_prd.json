@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "project": "AI-Powered Surveillance System for Anomaly Detection",
+    "date": "2025-08-17",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "This product is an AI-powered surveillance system prototype designed to detect anomalies such as motion, loitering, and unattended objects in video footage using advanced computer vision techniques. It integrates backend video processing with a real-time web dashboard to provide actionable alerts and analytics for security monitoring.",
+  "core_goals": [
+    "Develop a reliable prototype that uses computer vision (OpenCV and YOLOv8) for real-time anomaly detection in surveillance videos.",
+    "Implement a backend system to automate video processing and anomaly logging with structured data storage.",
+    "Create an intuitive web-based dashboard using Streamlit to display live video, alerts, and analytics.",
+    "Ensure the system is easy to setup locally with clear deployment and management scripts.",
+    "Support extensibility for future integration with GPU acceleration and additional anomaly types."
+  ],
+  "key_features": [
+    "Video Processing System: Uses OpenCV and YOLOv8 for comprehensive frame analysis including motion detection and object recognition.",
+    "Anomaly Detection Engine: Applies rules for motion, loitering, and unattended object detection with timestamped event reporting.",
+    "Streamlit Dashboard: Real-time web interface displaying video playback, recent alerts, and alert frequency charts.",
+    "Demo Video Generator: Creates synthetic test videos to validate system functionality and performance.",
+    "System Management and Startup: Automated environment setup, dependency installation, and startup scripts for ease of deployment and testing."
+  ],
+  "user_flow_summary": [
+    "User initiates system setup via setup script to create environment and install dependencies.",
+    "User starts system components (backend processing and/or frontend dashboard) through provided API or scripts.",
+    "The backend processes video frames from pre-recorded or live camera feeds to detect anomalies.",
+    "Detected anomalies are logged with timestamps and snapshots for record-keeping.",
+    "The frontend dashboard refreshes to show live video, alerts table, and alert frequency visualization.",
+    "Users monitor the dashboard for security events and can review detailed anomaly history as needed."
+  ],
+  "validation_criteria": [
+    "Accurate detection of anomalies according to defined rules (motion area thresholds, loitering time, unattended objects).",
+    "Successful logging of anomaly events with correct metadata and snapshot saving.",
+    "Responsive and stable Streamlit dashboard displaying up-to-date video and alert data.",
+    "Demo videos generated correctly matching requested parameters and usable for testing.",
+    "Complete and smooth system setup including dependency installation and component startup without errors."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "Python",
+      "OpenCV",
+      "YOLOv8",
+      "Streamlit",
+      "Pandas",
+      "NumPy",
+      "Plotly",
+      "Matplotlib",
+      "Computer Vision",
+      "Machine Learning"
+    ],
+    "features": [
+      {
+        "name": "Video Processing System",
+        "description": "Core video processing and anomaly detection using OpenCV and YOLOv8",
+        "files": [
+          "backend/main.py",
+          "backend/anomaly_detector.py",
+          "backend/requirements.txt"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "AI Surveillance Video Processing API",
+            "description": "Video processing and anomaly detection system",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/process-video": {
+              "post": {
+                "summary": "Process video for anomaly detection",
+                "description": "Analyzes video frames for motion, objects, and anomalies",
+                "parameters": [
+                  {
+                    "name": "video_path",
+                    "in": "body",
+                    "required": true,
+                    "schema": {
+                      "type": "string",
+                      "description": "Path to video file"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Video processed successfully",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "anomalies_detected": {
+                              "type": "integer"
+                            },
+                            "processing_time": {
+                              "type": "number"
+                            },
+                            "alerts_logged": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Anomaly Detection Engine",
+        "description": "Advanced anomaly detection using background subtraction and object detection",
+        "files": [
+          "backend/anomaly_detector.py"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Anomaly Detection API",
+            "description": "Detects motion, loitering, and unattended objects",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/detect-anomalies": {
+              "post": {
+                "summary": "Detect anomalies in video frame",
+                "description": "Processes a single frame for various types of anomalies",
+                "parameters": [
+                  {
+                    "name": "frame",
+                    "in": "body",
+                    "required": true,
+                    "schema": {
+                      "type": "object",
+                      "description": "Video frame data"
+                    }
+                  },
+                  {
+                    "name": "frame_number",
+                    "in": "body",
+                    "required": true,
+                    "schema": {
+                      "type": "integer",
+                      "description": "Frame number for tracking"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Anomalies detected",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "anomalies": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "event": {
+                                    "type": "string"
+                                  },
+                                  "confidence": {
+                                    "type": "number"
+                                  },
+                                  "timestamp": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "persons_detected": {
+                              "type": "integer"
+                            },
+                            "bags_detected": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Streamlit Dashboard",
+        "description": "Real-time web dashboard for monitoring surveillance alerts and analytics",
+        "files": [
+          "frontend/app.py"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Surveillance Dashboard API",
+            "description": "Web interface for monitoring AI surveillance system",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/": {
+              "get": {
+                "summary": "Main dashboard page",
+                "description": "Displays real-time surveillance metrics and alerts",
+                "responses": {
+                  "200": {
+                    "description": "Dashboard page loaded",
+                    "content": {
+                      "text/html": {
+                        "schema": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/api/alerts": {
+              "get": {
+                "summary": "Get recent alerts",
+                "description": "Retrieves recent anomaly alerts from CSV log",
+                "responses": {
+                  "200": {
+                    "description": "List of recent alerts",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "timestamp": {
+                                "type": "string"
+                              },
+                              "event": {
+                                "type": "string"
+                              },
+                              "confidence": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/api/stats": {
+              "get": {
+                "summary": "Get system statistics",
+                "description": "Retrieves current system statistics and metrics",
+                "responses": {
+                  "200": {
+                    "description": "System statistics",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "total_alerts": {
+                              "type": "integer"
+                            },
+                            "today_alerts": {
+                              "type": "integer"
+                            },
+                            "critical_alerts": {
+                              "type": "integer"
+                            },
+                            "last_alert": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "Demo Video Generator",
+        "description": "Creates synthetic test videos for system testing and demonstration",
+        "files": [
+          "backend/generate_demo_video.py"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "Demo Video Generator API",
+            "description": "Generates synthetic test videos for surveillance system testing",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/generate-demo": {
+              "post": {
+                "summary": "Generate demo video",
+                "description": "Creates a synthetic video with people and objects for testing",
+                "parameters": [
+                  {
+                    "name": "duration",
+                    "in": "body",
+                    "schema": {
+                      "type": "integer",
+                      "default": 30,
+                      "description": "Video duration in seconds"
+                    }
+                  },
+                  {
+                    "name": "fps",
+                    "in": "body",
+                    "schema": {
+                      "type": "integer",
+                      "default": 30,
+                      "description": "Frames per second"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "Demo video generated successfully",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "output_path": {
+                              "type": "string"
+                            },
+                            "file_size": {
+                              "type": "string"
+                            },
+                            "duration": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "System Startup and Management",
+        "description": "Automated system startup, setup, and management scripts",
+        "files": [
+          "run_system.py",
+          "setup.py",
+          "start_system.bat"
+        ],
+        "api_doc": {
+          "openapi": "3.0.0",
+          "info": {
+            "title": "System Management API",
+            "description": "System startup, setup, and management functionality",
+            "version": "1.0.0"
+          },
+          "paths": {
+            "/setup": {
+              "post": {
+                "summary": "Setup system",
+                "description": "Automated system setup including environment creation and dependency installation",
+                "responses": {
+                  "200": {
+                    "description": "System setup completed",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "string"
+                            },
+                            "virtual_env_created": {
+                              "type": "boolean"
+                            },
+                            "dependencies_installed": {
+                              "type": "boolean"
+                            },
+                            "demo_video_generated": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "/start": {
+              "post": {
+                "summary": "Start system components",
+                "description": "Starts backend processing and/or frontend dashboard",
+                "parameters": [
+                  {
+                    "name": "components",
+                    "in": "body",
+                    "schema": {
+                      "type": "string",
+                      "enum": [
+                        "backend",
+                        "frontend",
+                        "both"
+                      ],
+                      "description": "Which components to start"
+                    }
+                  }
+                ],
+                "responses": {
+                  "200": {
+                    "description": "System components started",
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "backend_status": {
+                              "type": "string"
+                            },
+                            "frontend_url": {
+                              "type": "string"
+                            },
+                            "dashboard_accessible": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

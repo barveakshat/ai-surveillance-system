@@ -1,0 +1,15 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:8501",
+  "executionArgs": {
+    "projectName": "ai_surveillance_system",
+    "projectPath": "D:\\Studies\\Projects\\Python PROJECTS\\ai_surveillance_system",
+    "testIds": [],
+    "additionalInstruction": "Test the AI Surveillance System dashboard focusing on data loading, alert display, chart generation, and user interface responsiveness. Verify that the system can handle both empty state (no alerts) and populated state (with anomaly data).",
+    "envs": {
+      "API_KEY": "sk-user-AxhEmM2fQIaEncspdoa-CBOJOzCOXp4Uz1rruAV5JyPVZ6q1yOTPf2_2qp-N6-rx20b9v2m2cUQy6Zr6tXvcjd1sRUhNhTYMCCe9-GwtBuuuwW9kJVFRtpaWUdYnqlpxSFg"
+    }
+  }
+}

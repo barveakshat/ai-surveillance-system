@@ -1,0 +1,81 @@
+Product Specification Document
+
+Project Title: AI-Powered Surveillance System for Anomaly Detection
+
+1. Purpose
+
+The purpose of this system is to develop a prototype surveillance solution that can automatically detect unusual movements or anomalies in video footage and display alerts in real time on a web dashboard. This is intended to improve security monitoring efficiency and reduce manual effort.
+
+2. Target Users
+
+Security teams monitoring CCTV feeds
+
+Organizations looking to automate anomaly detection in video surveillance
+
+Hackathon judges evaluating the system demo
+
+3. Core Features
+
+Video Processing Backend
+
+Reads video input (sample footage or live feed).
+
+Uses computer vision (OpenCV background subtraction) to detect unusual motion.
+
+Marks an event as “anomaly” if object movement exceeds a defined threshold.
+
+Real-Time Anomaly Detection
+
+Detects motion contours and classifies them as normal or abnormal based on size/area.
+
+Generates alerts with a timestamp when anomalies are detected.
+
+Flask API Server
+
+Endpoint /process_video: Processes video frames through the anomaly detector.
+
+Endpoint /get_alerts: Returns list of anomalies as JSON.
+
+Endpoint /: Serves the web dashboard frontend.
+
+Web Dashboard (Frontend)
+
+Displays video feed on the left.
+
+Shows a real-time list of anomaly alerts on the right.
+
+Alerts auto-update via API polling every few seconds.
+
+User Interface
+
+Dark-themed UI with clear layout (video + alerts).
+
+Alerts highlighted in red for visibility.
+
+4. Technology Stack
+
+Backend: Python, Flask, OpenCV, NumPy
+
+Frontend: HTML, CSS, JavaScript
+
+Testing Tool: TestSprite (for automated testing & validation)
+
+5. Workflow
+
+Video frames are read → processed by AnomalyDetector.
+
+If anomaly detected → store event (timestamp + label).
+
+Flask backend serves results via /get_alerts.
+
+Frontend polls backend → displays new alerts dynamically.
+
+6. Future Enhancements
+
+Use pre-trained deep learning models (e.g., CNN, Autoencoders) for anomaly detection.
+
+Integrate live CCTV/RTSP feeds instead of static video.
+
+Add multi-camera support.
+
+Deploy on cloud (AWS/GCP) for scalability.

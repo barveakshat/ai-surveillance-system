@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TC001",
+    "title": "process video for anomaly detection",
+    "description": "Test the /process-video POST endpoint to verify that the system correctly processes a video file, detects anomalies, and returns the number of anomalies detected, processing time, and alert logging status."
+  },
+  {
+    "id": "TC002",
+    "title": "detect anomalies in video frame",
+    "description": "Test the /detect-anomalies POST endpoint to ensure it accurately detects motion, loitering, and unattended objects in a single video frame, returning detected anomalies, number of persons, and bags detected."
+  },
+  {
+    "id": "TC003",
+    "title": "load main dashboard page",
+    "description": "Test the / GET endpoint to confirm the Streamlit dashboard loads successfully and displays real-time surveillance metrics and alerts."
+  },
+  {
+    "id": "TC004",
+    "title": "retrieve recent anomaly alerts",
+    "description": "Test the /api/alerts GET endpoint to verify it returns a list of recent anomaly alerts with correct timestamp, event type, and confidence values."
+  },
+  {
+    "id": "TC005",
+    "title": "get system statistics",
+    "description": "Test the /api/stats GET endpoint to ensure it returns accurate system statistics including total alerts, today's alerts, critical alerts, and timestamp of the last alert."
+  },
+  {
+    "id": "TC006",
+    "title": "generate demo video",
+    "description": "Test the /generate-demo POST endpoint to validate that the system generates a synthetic demo video with specified duration and fps, returning the output path, file size, and duration."
+  },
+  {
+    "id": "TC007",
+    "title": "setup system environment",
+    "description": "Test the /setup POST endpoint to verify the system setup process completes successfully, including virtual environment creation, dependency installation, and demo video generation."
+  },
+  {
+    "id": "TC008",
+    "title": "start system components",
+    "description": "Test the /start POST endpoint to confirm that backend and/or frontend components start correctly based on the specified components parameter, and the dashboard is accessible if frontend is started."
+  }
+]

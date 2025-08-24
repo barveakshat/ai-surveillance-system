@@ -1,0 +1,403 @@
+[
+  {
+    "id": "TC001",
+    "title": "System Setup Success",
+    "description": "Verify system setup completes successfully with environment creation, dependency installation, and demo video generation.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Run the setup script to initiate automated system setup"
+      },
+      {
+        "type": "assertion",
+        "description": "Check the setup script creates a virtual environment"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all required dependencies are installed without errors"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm a demo video is generated successfully as part of the setup"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure the setup completes with a success status response"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "System Setup Failure on Missing Dependencies",
+    "description": "Verify system setup fails gracefully when required dependencies cannot be installed.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate missing or incompatible dependency in package repository"
+      },
+      {
+        "type": "action",
+        "description": "Run the setup script"
+      },
+      {
+        "type": "assertion",
+        "description": "Check the setup script reports dependency installation failure"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify virtual environment creation status remains correct despite failure"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure setup exits with appropriate error code or message"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Backend Video Processing - Normal Video",
+    "description": "Verify backend processes a valid video file and detects anomalies with correct logging.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /process-video API with valid video path"
+      },
+      {
+        "type": "assertion",
+        "description": "Check response status is 200 OK"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify response contains anomalies_detected count reflecting detected events"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm alerts_logged flag is true indicating alerts were logged"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify processing_time is a positive number indicating processing duration"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Backend Video Processing - Invalid Video Path",
+    "description": "Verify backend gracefully handles invalid or non-existent video path errors.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /process-video API with invalid video file path"
+      },
+      {
+        "type": "assertion",
+        "description": "Check response status indicates error or failure appropriately"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify error message clearly states file not found or invalid input"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Anomaly Detection Engine - Correct Anomaly Detection",
+    "description": "Verify detection of motion, loitering, and unattended object anomalies on sample frames with expected confidence levels.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /detect-anomalies API with known video frame and frame number"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure response returns a list of anomalies with correct event names"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify confidence values are within valid range (0-1)"
+      },
+      {
+        "type": "assertion",
+        "description": "Check timestamps returned are in correct format and correspond to frame timing"
+      },
+      {
+        "type": "assertion",
+        "description": "Validate counts of persons_detected and bags_detected are accurate according to test frame"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Anomaly Detection Engine - Frame Input Validation",
+    "description": "Verify anomaly detection API handles invalid frame data gracefully.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /detect-anomalies with missing or corrupted frame data"
+      },
+      {
+        "type": "assertion",
+        "description": "Check response returns an error indicating invalid frame input"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Streamlit Dashboard - Load Main Page",
+    "description": "Verify the main dashboard page loads successfully and displays basic structure.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the root URL (/) of the Streamlit dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Check HTTP status code is 200"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify page contains live video display, alerts table, and charts placeholders"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Streamlit Dashboard - Retrieve Alerts",
+    "description": "Verify API endpoint returns recent alerts with correct fields and sorting order.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send GET request to /api/alerts endpoint"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify response status is 200 OK"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure response body is a list of alert objects"
+      },
+      {
+        "type": "assertion",
+        "description": "Validate each alert object contains timestamp, event, and confidence fields"
+      },
+      {
+        "type": "assertion",
+        "description": "Check alerts are sorted by most recent timestamp first"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Streamlit Dashboard - Retrieve System Statistics",
+    "description": "Verify system stats API returns metrics including total alerts and latest alert timestamp correctly.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send GET request to /api/stats endpoint"
+      },
+      {
+        "type": "assertion",
+        "description": "Check response status code is 200"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify response contains total_alerts, today_alerts, critical_alerts, and last_alert fields"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm numerical fields are integers with expected value ranges"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Demo Video Generator - Generate Valid Demo Video",
+    "description": "Verify demo video generator creates a synthetic video matching requested duration and fps.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /generate-demo API with specific duration and fps parameters"
+      },
+      {
+        "type": "assertion",
+        "description": "Check response status is 200 OK"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify response JSON contains output_path, file_size, and duration"
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm generated file exists at output_path and matches expected properties"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Demo Video Generator - Handle Invalid Parameters",
+    "description": "Verify demo video generation API handles invalid duration or fps gracefully.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /generate-demo API with invalid duration (e.g. negative) or fps (0)"
+      },
+      {
+        "type": "assertion",
+        "description": "Check API returns an error response indicating invalid parameters"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "System Startup - Start Backend Component",
+    "description": "Verify starting backend processing component launches successfully and readiness is confirmed.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /start with component set to 'backend'"
+      },
+      {
+        "type": "assertion",
+        "description": "Check response returns backend_status as a running or success indicator"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure frontend_url is null or empty and dashboard_accessible is false"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "System Startup - Start Frontend Dashboard",
+    "description": "Verify starting frontend dashboard component launches successfully with accessible dashboard URL.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /start with component set to 'frontend'"
+      },
+      {
+        "type": "assertion",
+        "description": "Check response returns dashboard_accessible as true"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify frontend_url contains valid accessible URL"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "System Startup - Start Both Backend and Frontend",
+    "description": "Verify starting both backend and frontend components simultaneously starts both correctly.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send POST request to /start with component set to 'both'"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify backend_status indicates backend running"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify dashboard_accessible is true and frontend_url is valid"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Anomaly Logging Consistency",
+    "description": "Verify anomalies detected are logged consistently with correct metadata and snapshot references.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Trigger anomaly detection by processing a demo video with known anomalies"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify anomaly events are logged with accurate timestamps, event types, and confidence"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure snapshots related to anomalies are saved and correctly linked in logs"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Dashboard Responsiveness Under Load",
+    "description": "Verify the dashboard remains responsive and updates real-time video and alerts under high event load.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate high frequency of anomaly events generated by backend"
+      },
+      {
+        "type": "action",
+        "description": "Monitor dashboard refreshing live video, alert table, and charts continuously"
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure no UI freeze or crashes occur during high alert frequency"
+      },
+      {
+        "type": "assertion",
+        "description": "Validate alerts and metrics shown correspond to backend data with minimal latency"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Extensibility - GPU Acceleration Preparation",
+    "description": "Confirm system supports configuration enabling GPU acceleration modules for future integration.",
+    "category": "functional",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Configure system to enable GPU acceleration flags or modules if available"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no runtime errors occur when enabling GPU mode"
+      },
+      {
+        "type": "assertion",
+        "description": "Check logs or status indicate usage of GPU resources where applicable"
+      }
+    ]
+  }
+]

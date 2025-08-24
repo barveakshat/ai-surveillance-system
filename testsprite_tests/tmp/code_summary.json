@@ -1,0 +1,79 @@
+{
+  "tech_stack": [
+    "Python",
+    "OpenCV",
+    "YOLOv8",
+    "Streamlit",
+    "Pandas",
+    "NumPy",
+    "Plotly",
+    "Matplotlib",
+    "Computer Vision",
+    "Machine Learning"
+  ],
+  "features": [
+    {
+      "name": "Video Processing System",
+      "description": "Core video processing functionality using OpenCV for frame analysis and background subtraction for motion detection",
+      "files": [
+        "backend/anomaly_detector.py",
+        "backend/main.py",
+        "backend/generate_demo_video.py"
+      ]
+    },
+    {
+      "name": "Anomaly Detection Engine",
+      "description": "AI-powered anomaly detection using YOLOv8 for object detection and custom algorithms for motion, loitering, and unattended object detection",
+      "files": [
+        "backend/anomaly_detector.py"
+      ]
+    },
+    {
+      "name": "Streamlit Dashboard",
+      "description": "Web-based real-time dashboard for monitoring surveillance alerts, displaying statistics, charts, and snapshots",
+      "files": [
+        "frontend/app.py"
+      ]
+    },
+    {
+      "name": "Data Logging System",
+      "description": "CSV-based logging system for storing anomaly events with timestamps and confidence scores",
+      "files": [
+        "backend/main.py",
+        "logs/alerts.csv"
+      ]
+    },
+    {
+      "name": "Snapshot Management",
+      "description": "Automatic capture and storage of visual evidence when anomalies are detected",
+      "files": [
+        "backend/main.py",
+        "logs/snapshots/"
+      ]
+    },
+    {
+      "name": "Demo Video Generator",
+      "description": "Synthetic video generation for testing the system without requiring real surveillance footage",
+      "files": [
+        "backend/generate_demo_video.py"
+      ]
+    },
+    {
+      "name": "System Startup and Management",
+      "description": "Automated setup scripts and management tools for easy deployment and operation",
+      "files": [
+        "setup.py",
+        "run_system.py",
+        "start_system.bat"
+      ]
+    },
+    {
+      "name": "Configuration Management",
+      "description": "Dependency management and project configuration for consistent deployment",
+      "files": [
+        "backend/requirements.txt",
+        ".gitignore"
+      ]
+    }
+  ]
+}
